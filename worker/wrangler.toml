@@ -9,6 +9,11 @@ compatibility_date = "2026-11-25"
 #
 # Deploy with: npx wrangler deploy
 #
+# KV namespace for Play purchase license state (RTDN cache):
+#   npx wrangler kv namespace create PLAY_LICENSES
+#   then bind in the dashboard or here as [[kv_namespaces]] id = "<id>"
+# Routes added: POST /api/play/purchase (Pub/Sub RTDN push + app check)
+
 # Secrets (never in vars/git):
 #   npx wrangler secret put GOOGLE_PLAY_SERVICE_ACCOUNT_JSON
 #   npx wrangler secret put STRIPE_SECRET_KEY       # sk_test_... or sk_live_...

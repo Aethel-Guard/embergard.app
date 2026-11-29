@@ -142,6 +142,8 @@ export default {
           return handleStripeSession(request, url, env);
         case "/api/stripe/webhook":
           return handleStripeWebhook(request, env);
+        case "/api/play/purchase":
+          return handlePlayPurchase(request, env);
         default:
           return jsonResponse(
             { error: { type: "invalid_request_error", message: "Not found" } },
@@ -157,6 +159,10 @@ export default {
     }
   },
 };
+
+// ── Play Billing server-side validation ─────────────────────────────
+
+import { handlePlayPurchase } from "./play";
 
 // ── Play Integrity (unchanged behaviour) ─────────────────────────────
 
